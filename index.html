@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LA REAL x Conasa — Propuesta Siruela</title>
+
+    <meta property="og:title" content="LA REAL x Conasa — Propuesta Siruela">
+    <meta property="og:description" content="Portafolio de tiendas Shopify. Una propuesta para la migración de Siruela.">
+    <meta property="og:type" content="website">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #0D1B2A;
+            color: #1a1a1a;
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .presentation { width: 100vw; height: 100vh; position: relative; }
+
+        .slide {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 80px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+            overflow: hidden;
+        }
+        .slide.active { opacity: 1; visibility: visible; }
+        .slide > * { position: relative; z-index: 2; }
+
+        .slide-content {
+            justify-content: flex-start;
+            padding-top: 100px;
+        }
+
+        /* Dark theme */
+        .slide-dark { background: #0D1B2A; color: #ffffff; }
+        .slide-dark::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: radial-gradient(ellipse at 30% 50%, rgba(74,222,128,0.08) 0%, transparent 60%),
+                        radial-gradient(ellipse at 70% 80%, rgba(59,130,246,0.05) 0%, transparent 50%);
+            pointer-events: none; z-index: 1;
+        }
+
+        /* Light theme */
+        .slide-light { background: #F5F0EB; color: #1a1a1a; }
+        .slide-light::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: radial-gradient(ellipse at 80% 20%, rgba(74,222,128,0.05) 0%, transparent 50%);
+            pointer-events: none; z-index: 1;
+        }
+
+        /* Typography */
+        h1 {
+            font-size: 72px;
+            font-weight: 900;
+            line-height: 1.0;
+            letter-spacing: -3px;
+            max-width: 1100px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        h2 {
+            font-size: 52px;
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -2px;
+            max-width: 900px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        h3 {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .highlight { color: #4ADE80; }
+        .slide-light .highlight { color: #16a34a; }
+
+        .subtitle {
+            font-size: 20px;
+            color: #94A3B8;
+            text-align: center;
+            max-width: 700px;
+            line-height: 1.6;
+            font-weight: 400;
+        }
+        .slide-light .subtitle { color: #6b7280; }
+
+        .section-tag {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+            padding: 8px 20px;
+            border-radius: 50px;
+            display: inline-block;
+        }
+        .slide-dark .section-tag {
+            color: #4ADE80;
+            background: rgba(74,222,128,0.1);
+            border: 1px solid rgba(74,222,128,0.2);
+        }
+        .slide-light .section-tag {
+            color: #0D1B2A;
+            background: rgba(13,27,42,0.06);
+            border: 1px solid rgba(13,27,42,0.1);
+        }
+
+        /* Logo */
+        .logo-fixed {
+            position: fixed;
+            top: 28px;
+            left: 30px;
+            width: 44px;
+            height: auto;
+            z-index: 100;
+            opacity: 0.85;
+        }
+        .slide-dark ~ .nav-overlay .logo-fixed { filter: brightness(1.1); }
+
+        /* Cover */
+        .cover-logo {
+            width: 110px;
+            margin-bottom: 28px;
+        }
+        .cover-brand {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 5px;
+            color: #94A3B8;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+        .cover-subtitle {
+            font-size: 20px;
+            color: #cbd5e1;
+            max-width: 640px;
+            text-align: center;
+            line-height: 1.5;
+            margin-top: 20px;
+            font-weight: 400;
+        }
+
+        /* Hero pills */
+        .hero-pills {
+            display: flex;
+            gap: 14px;
+            margin-top: 44px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .hero-pill {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 22px;
+            border: 1px solid rgba(74,222,128,0.3);
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #fff;
+            background: rgba(74,222,128,0.06);
+            box-shadow: 0 0 20px rgba(74,222,128,0.1);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: pillFadeIn 0.6s ease forwards;
+        }
+        .hero-pill:nth-child(1) { animation-delay: 0.3s; }
+        .hero-pill:nth-child(2) { animation-delay: 0.45s; }
+        .hero-pill:nth-child(3) { animation-delay: 0.6s; }
+        .hero-pill:nth-child(4) { animation-delay: 0.75s; }
+        .hero-pill svg { width: 16px; height: 16px; stroke: #4ADE80; }
+        @keyframes pillFadeIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Case layout */
+        .case-container {
+            display: grid;
+            grid-template-columns: 1.35fr 1fr;
+            gap: 60px;
+            width: 100%;
+            max-width: 1250px;
+            align-items: center;
+            margin-top: 10px;
+        }
+        .case-screenshot-wrap {
+            position: relative;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08), 0 30px 80px rgba(13,27,42,0.18);
+            transform: perspective(1200px) rotateY(-2deg);
+            transition: transform 0.5s ease;
+            background: #fff;
+        }
+        .case-screenshot-wrap:hover { transform: perspective(1200px) rotateY(0deg); }
+        .case-screenshot {
+            width: 100%;
+            display: block;
+        }
+        .case-browser-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 16px;
+            background: #f1ece6;
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+        }
+        .case-browser-dot {
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.12);
+        }
+        .case-browser-dot:nth-child(1) { background: #ff5f57; }
+        .case-browser-dot:nth-child(2) { background: #febc2e; }
+        .case-browser-dot:nth-child(3) { background: #28c840; }
+        .case-browser-url {
+            margin-left: 12px;
+            font-size: 12px;
+            color: #9ca3af;
+            font-family: 'SF Mono', Menlo, monospace;
+            font-weight: 500;
+        }
+
+        .case-right { text-align: left; }
+        .case-counter {
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #16a34a;
+            margin-bottom: 18px;
+        }
+        .case-title {
+            font-size: 56px;
+            font-weight: 900;
+            line-height: 1;
+            letter-spacing: -2.5px;
+            color: #0D1B2A;
+            margin-bottom: 10px;
+        }
+        .case-industry {
+            font-size: 16px;
+            font-weight: 500;
+            color: #6b7280;
+            font-style: italic;
+            margin-bottom: 24px;
+        }
+        .case-desc {
+            font-size: 17px;
+            color: #374151;
+            line-height: 1.65;
+            margin-bottom: 26px;
+            max-width: 460px;
+            font-weight: 400;
+        }
+        .case-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        .case-tag-chip {
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+            background: rgba(13,27,42,0.05);
+            color: #374151;
+            border: 1px solid rgba(13,27,42,0.08);
+        }
+        .case-url {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #0D1B2A;
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 50px;
+            background: #fff;
+            border: 1px solid rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        .case-url:hover {
+            background: #0D1B2A;
+            color: #fff;
+            transform: translateY(-2px);
+        }
+        .case-url svg { width: 14px; height: 14px; }
+
+        /* Siruela actual */
+        .siruela-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            max-width: 1200px;
+            width: 100%;
+            align-items: center;
+            margin-top: 20px;
+        }
+        .siruela-image {
+            width: 100%;
+            border-radius: 14px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06), 0 20px 60px rgba(13,27,42,0.12);
+        }
+        .siruela-points {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+        .siruela-point {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+        }
+        .siruela-point-num {
+            flex-shrink: 0;
+            width: 30px; height: 30px;
+            background: #16a34a;
+            color: #fff;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 14px;
+        }
+        .siruela-point-text {
+            font-size: 16px;
+            color: #374151;
+            line-height: 1.55;
+            font-weight: 500;
+        }
+        .siruela-point-text strong { color: #0D1B2A; font-weight: 700; }
+
+        /* Capacidades grid */
+        .caps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            max-width: 1100px;
+            width: 100%;
+            margin-top: 30px;
+        }
+        .cap-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 28px 26px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 8px 24px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .cap-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06), 0 16px 40px rgba(0,0,0,0.08);
+        }
+        .cap-icon {
+            width: 42px; height: 42px;
+            border-radius: 12px;
+            background: rgba(22,163,74,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+        .cap-icon svg { width: 22px; height: 22px; stroke: #16a34a; }
+        .cap-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: #0D1B2A;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+        .cap-desc {
+            font-size: 14px;
+            color: #6b7280;
+            line-height: 1.55;
+        }
+
+        /* Portfolio preview grid (on separator slide) */
+        .portfolio-strip {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+            max-width: 1100px;
+            width: 100%;
+            margin-top: 48px;
+        }
+        .portfolio-strip-item {
+            aspect-ratio: 16/10;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+            opacity: 0.85;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        .portfolio-strip-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+        }
+        .portfolio-strip-item:hover {
+            opacity: 1;
+            transform: translateY(-4px);
+        }
+
+        /* Big numbers row */
+        .big-stats {
+            display: flex;
+            gap: 80px;
+            margin-top: 50px;
+            justify-content: center;
+        }
+        .big-stat { text-align: center; }
+        .big-stat-num {
+            font-size: 92px;
+            font-weight: 900;
+            letter-spacing: -5px;
+            line-height: 1;
+            color: #4ADE80;
+            margin-bottom: 10px;
+        }
+        .big-stat-label {
+            font-size: 14px;
+            color: #94A3B8;
+            font-weight: 500;
+            max-width: 180px;
+            margin: 0 auto;
+            line-height: 1.4;
+        }
+
+        /* CTA (closing) */
+        .cta-box {
+            margin-top: 40px;
+            text-align: center;
+        }
+        .cta-label {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            color: #4ADE80;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+        .cta-contact {
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+            margin-top: 34px;
+            flex-wrap: wrap;
+        }
+        .cta-contact-item {
+            text-align: left;
+        }
+        .cta-contact-label {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #4ADE80;
+            margin-bottom: 6px;
+        }
+        .cta-contact-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: -0.5px;
+        }
+
+        /* Navigation */
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            gap: 12px;
+            z-index: 100;
+        }
+        .nav-btn {
+            width: 46px; height: 46px;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        body.dark-active .nav-btn {
+            background: rgba(255,255,255,0.08);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+        body.dark-active .nav-btn:hover {
+            background: #4ADE80;
+            color: #0D1B2A;
+        }
+        body.light-active .nav-btn {
+            background: #fff;
+            color: #0D1B2A;
+            border: 1px solid rgba(0,0,0,0.08);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        body.light-active .nav-btn:hover {
+            background: #0D1B2A;
+            color: #fff;
+        }
+
+        .progress {
+            position: fixed;
+            bottom: 0; left: 0;
+            height: 3px;
+            background: #4ADE80;
+            transition: width 0.4s ease;
+            z-index: 99;
+        }
+
+        .slide-counter {
+            position: fixed;
+            bottom: 36px;
+            left: 30px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            z-index: 100;
+        }
+        body.dark-active .slide-counter { color: #64748B; }
+        body.light-active .slide-counter { color: #9ca3af; }
+
+        .fullscreen-hint {
+            position: fixed;
+            top: 32px;
+            right: 30px;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-weight: 600;
+            z-index: 100;
+        }
+        body.dark-active .fullscreen-hint { color: #64748B; }
+        body.light-active .fullscreen-hint { color: #9ca3af; }
+
+        /* Mobile responsive */
+        @media (max-width: 768px) {
+            .slide {
+                padding: 24px 18px;
+                overflow-y: auto;
+            }
+            .slide-content { padding-top: 70px; }
+            h1 { font-size: 32px; letter-spacing: -1.5px; }
+            h2 { font-size: 26px; letter-spacing: -1px; }
+            .cover-subtitle { font-size: 15px; }
+            .hero-pills { flex-direction: column; margin-top: 28px; }
+            .hero-pill { font-size: 13px; padding: 9px 18px; }
+            .case-container { grid-template-columns: 1fr; gap: 20px; }
+            .case-title { font-size: 32px; letter-spacing: -1px; }
+            .case-desc { font-size: 14px; }
+            .siruela-layout { grid-template-columns: 1fr; gap: 24px; }
+            .caps-grid { grid-template-columns: 1fr; }
+            .portfolio-strip { grid-template-columns: repeat(3, 1fr); }
+            .big-stats { flex-direction: column; gap: 26px; }
+            .big-stat-num { font-size: 60px; }
+            .cta-contact { flex-direction: column; gap: 18px; align-items: center; }
+            .fullscreen-hint { display: none; }
+            .logo-fixed { width: 36px; top: 18px; left: 18px; }
+            .slide-counter { bottom: 20px; left: 18px; font-size: 10px; }
+            .navigation { bottom: 18px; right: 18px; gap: 8px; }
+            .nav-btn { width: 38px; height: 38px; font-size: 15px; }
+            .cover-logo { width: 80px; }
+            .section-tag { font-size: 10px; letter-spacing: 2.5px; padding: 6px 14px; }
+            .case-counter { font-size: 11px; }
+        }
+    </style>
+</head>
+<body class="dark-active">
+    <div class="presentation">
+        <img src="logo-la-real.png" alt="LA REAL" class="logo-fixed">
+
+        <div class="progress" id="progress"></div>
+        <div class="slide-counter" id="slideCounter">01 / 07</div>
+        <div class="fullscreen-hint">F · pantalla completa</div>
+
+        <!-- SLIDE 1: Portada -->
+        <div class="slide slide-dark active" id="slide1">
+            <img src="logo-la-real.png" alt="LA REAL" class="cover-logo">
+            <div class="cover-brand">LA REAL · Agencia de Ecommerce</div>
+            <h1>Portafolio <span class="highlight">Shopify</span></h1>
+            <p class="cover-subtitle">Una muestra de trabajos recientes. Preparado para Conasa.</p>
+        </div>
+
+        <!-- SLIDE 2: Separador Portafolio -->
+        <div class="slide slide-dark" id="slide2">
+            <div class="section-tag">Muestra reciente</div>
+            <h1>Cinco de las <span class="highlight">últimas</span>.</h1>
+            <p class="subtitle">De más de 100 tiendas Shopify que hemos desarrollado.</p>
+            <div class="portfolio-strip">
+                <div class="portfolio-strip-item"><img src="screenshots/atratus.jpg" alt="Atratus"></div>
+                <div class="portfolio-strip-item"><img src="screenshots/larufina.jpg" alt="La Rufina"></div>
+                <div class="portfolio-strip-item"><img src="screenshots/proyecto-dev.jpg" alt="Cacao Hunters"></div>
+                <div class="portfolio-strip-item"><img src="screenshots/ukelele.jpg" alt="Ukelele"></div>
+                <div class="portfolio-strip-item"><img src="screenshots/pachha.jpg" alt="Pachha"></div>
+            </div>
+        </div>
+
+        <!-- SLIDE 3: Atratus -->
+        <div class="slide slide-light slide-content" id="slide3">
+            <div class="section-tag">01 · Outdoor</div>
+            <div class="case-container">
+                <div class="case-screenshot-wrap">
+                    <div class="case-browser-bar">
+                        <div class="case-browser-dot"></div>
+                        <div class="case-browser-dot"></div>
+                        <div class="case-browser-dot"></div>
+                        <div class="case-browser-url">atratuscolombia.com</div>
+                    </div>
+                    <img src="screenshots/atratus.jpg" class="case-screenshot" alt="Atratus Colombia">
+                </div>
+                <div class="case-right">
+                    <h3 class="case-title">Atratus Colombia</h3>
+                    <div class="case-industry">Colombia</div>
+                    <p class="case-desc">Marca de indumentaria técnica para actividades al aire libre.</p>
+                    <div class="case-tags">
+                        <span class="case-tag-chip">Shopify</span>
+                        <span class="case-tag-chip">Tema custom</span>
+                    </div>
+                    <a href="https://www.atratuscolombia.com/" target="_blank" class="case-url">
+                        Ir al sitio
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 4: La Rufina -->
+        <div class="slide slide-light slide-content" id="slide4">
+            <div class="section-tag">02 · Gastronomía</div>
+            <div class="case-container">
+                <div class="case-screenshot-wrap">
+                    <div class="case-browser-bar">
+                        <div class="case-browser-dot"></div>
+                        <div class="case-browser-dot"></div>
+                        <div class="case-browser-dot"></div>
+                        <div class="case-browser-url">larufina.com</div>
+                    </div>
+                    <img src="screenshots/larufina.jpg" class="case-screenshot" alt="La Rufina">
+                </div>
+                <div class="case-right">
+                    <h3 class="case-title">La Rufina</h3>
+                    <div class="case-industry">Medellín, Colombia</div>
+                    <p class="case-desc">Restaurante con tienda online, información de sede y sección de eventos.</p>
+                    <div class="case-tags">
+                        <span class="case-tag-chip">Shopify</span>
+                        <span class="case-tag-chip">Tema custom</span>
+                    </div>
+                    <a href="https://larufina.com/" target="_blank" class="case-url">
+                        Ir al sitio
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 5: Cacao Hunters -->
+        <div class="slide slide-light slide-content" id="slide5">
+            <div class="section-tag">03 · Chocolate · En desarrollo</div>
+            <div class="case-container">
+                <div class="case-screenshot-wrap">
+                    <div class="case-browser-bar">
+                        <div class="case-browser-dot"></div>
+                        <div class="case-browser-dot"></div>
+                        <div class="case-browser-dot"></div>
+                        <div class="case-browser-url">cacaohunters.com</div>
+                    </div>
+                    <img src="screenshots/proyecto-dev.jpg" class="case-screenshot" alt="Cacao Hunters">
+                </div>
+                <div class="case-right">
+                    <h3 class="case-title">Cacao Hunters</h3>
+                    <div class="case-industry">Colombia</div>
+                    <p class="case-desc">Marca de chocolate de origen único. Rediseño del sitio actualmente en desarrollo.</p>
+                    <div class="case-tags">
+                        <span class="case-tag-chip">Shopify</span>
+                        <span class="case-tag-chip">En desarrollo</span>
+                    </div>
+                    <a href="https://cacaohunters.com" target="_blank" class="case-url">
+                        Ir al sitio
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 6: Ukelele -->
+        <div class="slide slide-light slide-content" id="slide6">
+            <div class="section-tag">04 · Infantil</div>
+            <div class="case-container">
+                <div class="case-screenshot-wrap">
+                    <div class="case-browser-bar">
+                        <div class="case-browser-dot"></div>
+                        <div class="case-browser-dot"></div>
+                        <div class="case-browser-dot"></div>
+                        <div class="case-browser-url">ukelele.co</div>
+                    </div>
+                    <img src="screenshots/ukelele.jpg" class="case-screenshot" alt="Ukelele">
+                </div>
+                <div class="case-right">
+                    <h3 class="case-title">Ukelele</h3>
+                    <div class="case-industry">Colombia</div>
+                    <p class="case-desc">Tienda de juguetes artesanales y textiles para niños.</p>
+                    <div class="case-tags">
+                        <span class="case-tag-chip">Shopify</span>
+                        <span class="case-tag-chip">Tema custom</span>
+                    </div>
+                    <a href="https://www.ukelele.co/" target="_blank" class="case-url">
+                        Ir al sitio
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 7: Pachha -->
+        <div class="slide slide-light slide-content" id="slide7">
+            <div class="section-tag">05 · Cosmética natural</div>
+            <div class="case-container">
+                <div class="case-screenshot-wrap">
+                    <div class="case-browser-bar">
+                        <div class="case-browser-dot"></div>
+                        <div class="case-browser-dot"></div>
+                        <div class="case-browser-dot"></div>
+                        <div class="case-browser-url">pachha.com.co</div>
+                    </div>
+                    <img src="screenshots/pachha.jpg" class="case-screenshot" alt="Pachha">
+                </div>
+                <div class="case-right">
+                    <h3 class="case-title">Pachha</h3>
+                    <div class="case-industry">Colombia</div>
+                    <p class="case-desc">Tienda de cosmética natural hecha a mano.</p>
+                    <div class="case-tags">
+                        <span class="case-tag-chip">Shopify</span>
+                        <span class="case-tag-chip">Tema custom</span>
+                    </div>
+                    <a href="https://www.pachha.com.co/" target="_blank" class="case-url">
+                        Ir al sitio
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="navigation">
+            <button class="nav-btn" onclick="prevSlide()">←</button>
+            <button class="nav-btn" onclick="nextSlide()">→</button>
+        </div>
+    </div>
+
+    <script>
+        const totalSlides = 7;
+        let currentSlide = 1;
+
+        function showSlide(n) {
+            document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+            const el = document.getElementById('slide' + n);
+            el.classList.add('active');
+            const counter = String(n).padStart(2, '0') + ' / ' + String(totalSlides).padStart(2, '0');
+            document.getElementById('slideCounter').textContent = counter;
+            document.getElementById('progress').style.width = ((n / totalSlides) * 100) + '%';
+
+            const isDark = el.classList.contains('slide-dark');
+            document.body.classList.toggle('dark-active', isDark);
+            document.body.classList.toggle('light-active', !isDark);
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides) { currentSlide++; showSlide(currentSlide); }
+        }
+        function prevSlide() {
+            if (currentSlide > 1) { currentSlide--; showSlide(currentSlide); }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter') {
+                e.preventDefault(); nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault(); prevSlide();
+            } else if (e.key === 'f' || e.key === 'F') {
+                toggleFullscreen();
+            }
+        });
+
+        document.querySelector('.presentation').addEventListener('click', (e) => {
+            if (e.target.closest('.navigation')) return;
+            if (e.target.closest('a')) return;
+            nextSlide();
+        });
+
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+            else document.exitFullscreen();
+        }
+
+        showSlide(1);
+    </script>
+</body>
+</html>
